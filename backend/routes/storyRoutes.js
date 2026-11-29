@@ -1,0 +1,22 @@
+import { Router } from 'express';
+import { addStoriesToHighlight, answerStory, createHighlight, createStory, deleteArchivedStory, deleteHighlight, deleteStory, getProfileHighlights, getStories, getStory, getStoryArchive, reactToStory, removeStoryFromHighlight, updateHighlight, voteStory } from '../controllers/storyController.js';
+import { protect } from '../middleware/authMiddleware.js';
+
+const router = Router();
+router.use(protect);
+router.get('/', getStories);
+router.get('/archive', getStoryArchive);
+router.delete('/archive/:archiveId', deleteArchivedStory);
+router.post('/highlights', createHighlight);
+router.post('/highlights/:highlightId/stories', addStoriesToHighlight);
+router.delete('/highlights/:highlightId/stories/:archiveId', removeStoryFromHighlight);
+router.get('/highlights/:username', getProfileHighlights);
+router.patch('/highlights/:highlightId', updateHighlight);
+router.delete('/highlights/:highlightId', deleteHighlight);
+router.post('/', createStory);
+router.post('/:storyId/react', reactToStory);
+router.post('/:storyId/reply', answerStory);
+router.post('/:storyId/poll/:option', voteStory);
+router.get('/:storyId', getStory);
+router.delete('/:storyId', deleteStory);
+export default router;

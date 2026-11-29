@@ -1,0 +1,23 @@
+import { Router } from 'express';
+import { blockUser, createGroupConversation, forwardMessage, getConversation, getGroupConversation, listConversations, listMessageRequests, markConversationRead, markGroupConversationRead, reactToMessage, reportUser, respondToMessageRequest, sendGroupMessage, sendMessage, unblockUser, unsendMessage } from '../controllers/messageController.js';
+import { protect } from '../middleware/authMiddleware.js';
+
+const router = Router();
+router.use(protect);
+router.get('/', listConversations);
+router.get('/requests', listMessageRequests);
+router.post('/requests/:username/:decision(accept|reject)', respondToMessageRequest);
+router.post('/groups', createGroupConversation);
+router.post('/groups/:groupId/read', markGroupConversationRead);
+router.get('/groups/:groupId', getGroupConversation);
+router.post('/groups/:groupId', sendGroupMessage);
+router.delete('/message/:messageId', unsendMessage);
+router.post('/message/:messageId/react', reactToMessage);
+router.post('/:username/block', blockUser);
+router.delete('/:username/block', unblockUser);
+router.post('/:username/report', reportUser);
+router.post('/:username/forward/:messageId', forwardMessage);
+router.post('/:username/read', markConversationRead);
+router.get('/:username', getConversation);
+router.post('/:username', sendMessage);
+export default router;

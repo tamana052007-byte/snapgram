@@ -1,0 +1,20 @@
+{
+  "name": "snapgram",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "build": "npm run build --prefix frontend",
+    "start": "npm run start --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "check:foundation": "npm run check:db --prefix backend && npm run build --prefix frontend",
+    "test:auth": "npm run test:auth --prefix backend",
+    "test:profiles": "npm run test:profiles --prefix backend",
+    "test:posts": "npm run test:posts --prefix backend",
+    "test:stories": "npm run test:stories --prefix backend",
+    "test:messages": "npm run test:messages --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

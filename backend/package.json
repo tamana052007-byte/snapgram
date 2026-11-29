@@ -1,0 +1,36 @@
+{
+  "name": "snapgram-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "generate:music": "node scripts/generateDemoMusic.js",
+    "check:db": "node scripts/checkDatabase.js",
+    "test:auth": "node --test tests/authValidation.test.js tests/authFlow.integration.test.js",
+    "test:profiles": "node --test tests/profileFollow.integration.test.js",
+    "test:posts": "node --test tests/postFlow.integration.test.js",
+    "test:stories": "node --test tests/storyPresentation.test.js tests/storyFlow.integration.test.js",
+    "test:messages": "node --test tests/messageFlow.integration.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "file-type": "^19.6.0",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "multer": "^2.0.2",
+    "nodemailer": "^10.6.1",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

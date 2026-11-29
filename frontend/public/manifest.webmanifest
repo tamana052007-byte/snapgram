@@ -1,0 +1,17 @@
+{
+  "name": "Snapgram",
+  "short_name": "Snapgram",
+  "description": "A place for the moments worth keeping.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#344b3b",
+  "icons": [
+    {
+      "src": "/snapgram.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
